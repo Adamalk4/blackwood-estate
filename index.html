@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackwood Estate — Main Bareng</title>
+<style>
+  :root{--bg:#0b0d0c;--panel:#141816;--line:#2a2f2c;--text:#e8e6df;--dim:#a9a79e;--accent:#c8a24a;--red:#b3402e}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#1a1f1c 0%,var(--bg) 60%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  main{max-width:680px;margin:0 auto;padding:40px 20px 64px}
+  .kicker{letter-spacing:.22em;font-size:12px;color:var(--accent);text-transform:uppercase}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,9vw,58px);line-height:1.05;margin:10px 0 8px;font-weight:600}
+  .sub{color:var(--dim);font-size:17px;margin:0 0 26px}
+  .draft{display:inline-block;border:1px solid var(--red);color:#e8a294;border-radius:999px;padding:4px 12px;font-size:13px;margin-bottom:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+  .card h2{margin:0 0 6px;font-size:21px}
+  .card p{margin:0 0 14px;color:var(--dim)}
+  button{font:inherit;border:0;border-radius:12px;padding:14px 20px;width:100%;font-weight:700;font-size:16px}
+  button[disabled]{background:#262b28;color:#7d7f78;cursor:not-allowed}
+  .why{font-size:14px;color:var(--dim);margin-top:10px}
+  .detected{font-size:14px;color:var(--accent);margin:0 0 4px}
+  ul{margin:8px 0 0;padding-left:20px;color:var(--dim)} li{margin:5px 0}
+  .preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .preview button{width:auto;padding:9px 14px;font-size:14px;background:#20251f;color:var(--text);border:1px solid var(--line);cursor:pointer}
+  .preview button.on{border-color:var(--accent);color:var(--accent)}
+  footer{color:#6f7168;font-size:13px;margin-top:34px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Game horor mabar</div>
+  <h1>Blackwood Estate</h1>
+  <p class="sub">Kalian bangun di rumah tua yang nggak mau ngelepas siapa pun. Selamatkan teman-temanmu, cari jalan keluar — ada 4 ending, dan nggak semuanya bahagia.</p>
+  <span class="draft">Android: install APK • iPad/iPhone: main di browser</span>
+
+  <p class="detected" id="detected">Mendeteksi perangkatmu…</p>
+
+  <section class="card" id="panel-android" hidden>
+    <h2>📱 Kamu pakai Android</h2>
+    <p>Di Android mainnya install aplikasi, bukan lewat browser. Unduh APK-nya dari sini, install, terus masuk pakai kode room dari host.</p>
+    <a id="apk-link" href="https://github.com/Adamalk4/blackwood-estate/releases/download/v0.1.0/blackwood-estate.apk" download><button>Unduh APK Blackwood Estate (155 MB)</button></a>
+    <p class="why">Sudah teruji jalan di Tecno Spark Go 1. Setelah unduh, buka file-nya dan izinkan install dari browser kalau diminta. Di Android memang wajib APK, versi browser tidak dibuka untuk Android.</p>
+    <ul>
+      <li>Minimal: RAM 3 GB, chipset sekelas Helio G85 / Unisoc T615, Android 9+</li>
+      <li>Siapkan ruang kosong ±1,5 GB</li>
+      <li>Helio G35 ke bawah kemungkinan patah-patah</li>
+    </ul>
+  </section>
+
+  <section class="card" id="panel-ios" hidden>
+    <h2>🍎 Kamu pakai iPad / iPhone</h2>
+    <p>Di iPad dan iPhone mainnya langsung di browser, nggak perlu install apa pun. Buka halaman ini, tap tombol main, masuk pakai kode room yang sama kayak temanmu yang Android.</p>
+    <a id="web-link" href="play/"><button>Main Blackwood Estate di Browser</button></a>
+    <p class="why">Server kode room sudah live dan build web sudah jadi. Loading pertama sekitar 94 MB, pakai Wi-Fi ya. Kode room-nya sama dengan temanmu yang Android.</p>
+  </section>
+
+  <section class="card" id="panel-desktop" hidden>
+    <h2>💻 Kamu pakai komputer</h2>
+    <p>Halaman ini buat HP dan tablet. Kirim link-nya ke teman-temanmu:</p>
+    <ul>
+      <li><b>Android</b> → diarahkan unduh &amp; install APK</li>
+      <li><b>iPad / iPhone</b> → diarahkan main langsung di browser</li>
+      <li>Dua-duanya masuk room yang sama pakai kode room dari host</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Cara mabar</h2>
+    <ul>
+      <li>Host tap <b>Buat Room</b>, dapat kode 6 karakter</li>
+      <li>Teman-teman masukin kode itu buat gabung — beda rumah pun bisa, servernya online</li>
+      <li>Sampai 6 pemain dalam satu room</li>
+    </ul>
+    <div class="preview" aria-label="Pratinjau tampilan per perangkat">
+      <button data-preview="android">Lihat tampilan Android</button>
+      <button data-preview="ios">Lihat tampilan iPad/iPhone</button>
+      <button data-preview="desktop">Lihat tampilan komputer</button>
+    </div>
+  </section>
+
+  <footer>Dibuat oleh Adam Alkhatiri • github.com/Adamalk4</footer>
+</main>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPad|iPhone|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var kind = isAndroid ? "android" : (isIOS ? "ios" : "desktop");
+  var labels = {
+    android: "Perangkat terdeteksi: Android → jalur install APK.",
+    ios: "Perangkat terdeteksi: iPad/iPhone → jalur main di browser.",
+    desktop: "Perangkat terdeteksi: komputer → dua jalur ditampilkan buat teman-temanmu."
+  };
+  function show(k){
+    ["android","ios","desktop"].forEach(function(x){
+      document.getElementById("panel-"+x).hidden = (x !== k);
+    });
+    document.querySelectorAll("[data-preview]").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-preview") === k);
+    });
+  }
+  document.getElementById("detected").textContent = labels[kind];
+  show(kind);
+  document.querySelectorAll("[data-preview]").forEach(function(b){
+    b.addEventListener("click", function(){ show(b.getAttribute("data-preview")); });
+  });
+})();
+</script>
+</body>
+</html>
